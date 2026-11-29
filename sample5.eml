@@ -1,0 +1,10 @@
+From: Support <support@paypa1.com>
+To: victim@example.com
+Subject: Verify your account
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<p>Click <a href="http://evil-site.com/login">here</a> to verify.</p>
+<p>Or visit https://paypa1-secure.com/account now.</p>
+</body></html>
