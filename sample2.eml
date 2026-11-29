@@ -1,0 +1,15 @@
+From: "Bank Alert" <alert@bank-secure.com>
+To: hagar@example.com
+Subject: Account notice
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="BOUND"
+
+--BOUND
+Content-Type: text/plain; charset="utf-8"
+
+Please log in to check your account.
+--BOUND
+Content-Type: text/html; charset="utf-8"
+
+<html><body><p>Please <a href="http://bit.ly/abc123">log in</a> to check your account.</p></body></html>
+--BOUND--

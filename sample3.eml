@@ -1,0 +1,19 @@
+From: "Billing" <billing@pay-secure.com>
+To: hagar@example.com
+Subject: Your invoice
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="BOUND"
+
+--BOUND
+Content-Type: text/plain; charset="utf-8"
+
+Please see the attached invoice.
+
+--BOUND
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="invoice.pdf.exe"
+
+aGFybWxlc3MgdGVzdCBjb250ZW50
+
+--BOUND--
