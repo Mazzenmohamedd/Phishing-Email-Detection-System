@@ -31,6 +31,27 @@ Key analysis areas:
 - DMARC (Domain-based Message Authentication, Reporting and Conformance) result analysis.
 - Identification of suspicious sender information.
 
+## 🔗 URL Analysis Module
+
+Implemented in `url_analysis.py` (Person 3), this module inspects URLs already extracted by `email_parser.parse_email()` (`data["urls"]`) to detect IP-based links without performing URL extraction itself.
+
+- **Public Function:** `analyze_urls(data)` — accepts the dictionary returned by `parse_email()`.
+- **Implemented Indicator:** `url_uses_ip` (weight: `3`) — detects URLs whose hostname is a standard IPv4 or IPv6 address instead of a domain name.
+- **Weighting Rule:** The weight (`3`) is counted at most once per email, even when multiple IP-based URLs are present.
+- **Offline Operation:** Performs strictly offline analysis using `urllib.parse` and `ipaddress` — no DNS lookups, network requests, URL visits, or downloads.
+- **Output Structure:** Returns a dictionary with:
+  - `urls_checked` — valid, trimmed URL strings evaluated.
+  - `total_urls` — number of URLs evaluated.
+  - `ip_urls` — URLs whose hostnames are valid IP addresses.
+  - `url_uses_ip` — `True` if at least one IP-based URL was detected, otherwise `False`.
+  - `indicators` — always contains the `url_uses_ip` record (`name`, `detected`, `weight`, `matched_urls`).
+  - `findings` — empty when clean, or a single finding (`code`, `indicator`, `weight`, `severity`, `message`) when `url_uses_ip` is detected.
+- **Tests (`test_url_analysis.py`):** 20 unit tests and 8 integration tests (28 total). Run with Python 3.13:
+
+```bash
+py -3.13 -m unittest test_url_analysis.py -v
+```
+
 ## ⚙️ System Workflow
 
 1. Upload an email file (`.eml`).
