@@ -135,7 +135,14 @@ def analyze_sender(data):
 
     domain_result = check_domain_spoofing(domain)
     authentication = analyze_authentication(data.get("auth") or {})
-
+    suspicious_sender = (not check_sender_format(sender) or
+                        domain_result["suspicious"] )
+    auth_failures = any(
+        status == "FAIL" for status in authentication.values())
+    indecators={"suspicious_sender": suspicious_sender, "auth_failures": auth_failures}
+    weights={"suspicious_sender": 2, "auth_failures": 2}
+    indicator_score={name: weights[name] if detected else 0 for name, detected in indecators.items()}
+                       
     findings = []
 
     if not check_sender_format(sender):
@@ -190,5 +197,8 @@ def analyze_sender(data):
         "reply_to_analysis": reply,
         "return_path_analysis": return_path,
         "authentication": authentication,
-        "findings": findings
+        "findings": findings,
+        "indicator_scores": indicator_score,
+        "indicators": indecators,
+        "weights": weights
     }
