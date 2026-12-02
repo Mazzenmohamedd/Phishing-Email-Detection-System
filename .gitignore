@@ -1,4 +1,19 @@
+
+# Project datasets
 dataset/
 Dataset/
+
+# Python cache and compiled files
 __pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# Test and coverage cache
+.pytest_cache/
+.coverage
+
+# Jupyter Notebook checkpoints
 .ipynb_checkpoints/
