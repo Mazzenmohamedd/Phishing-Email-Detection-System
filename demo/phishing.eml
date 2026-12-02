@@ -1,0 +1,10 @@
+From: "Support" <support@paypa1.com>
+To: hagar@example.com
+Subject: Verify now
+Authentication-Results: mx.example.com;
+ spf=fail smtp.mailfrom=paypa1.com;
+ dkim=none;
+ dmarc=fail header.from=paypa1.com
+Content-Type: text/plain; charset="utf-8"
+
+Hello

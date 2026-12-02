@@ -1,0 +1,21 @@
+From: Support <support@paypa1.com>
+To: victim@example.com
+Subject: Invoice attached
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============8581533453267913197=="
+
+--===============8581533453267913197==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Please see the attached invoice.
+
+--===============8581533453267913197==
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="invoice.exe"
+MIME-Version: 1.0
+
+ZmFrZSBjb250ZW50
+
+--===============8581533453267913197==--
