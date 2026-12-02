@@ -130,3 +130,9 @@ def analyze_urls(data: Mapping[str, Any] | None) -> dict[str, Any]:
         "indicators": indicators,
         "findings": findings,
     }
+
+
+def analyze_urls_indicators(data):
+    """Return [(name, weight)] for the detected URL indicators."""
+    result = analyze_urls(data)
+    return [(i["name"], i["weight"]) for i in result["indicators"] if i["detected"]]

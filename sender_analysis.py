@@ -202,3 +202,14 @@ def analyze_sender(data):
         "indicators": indecators,
         "weights": weights
     }
+
+
+def analyze_sender_indicators(data):
+    """Return [(name, weight)] for the detected sender indicators."""
+    result = analyze_sender(data or {})
+    found = []
+    if result["indicators"]["suspicious_sender"]:
+        found.append(("suspicious_sender", 2))
+    if result["indicators"]["auth_failures"]:
+        found.append(("auth_failures", 2))
+    return found
