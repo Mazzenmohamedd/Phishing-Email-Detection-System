@@ -12,6 +12,9 @@ for i in range(1, 6):
 
     data = parse_email(filename)
     report = analyze_sender(data)
+    print("indicators:", report["indicators"])
+    print("indicator_scores:", report["indicator_scores"])
+    print("weights:", report["weights"])
 
     print("Sender:", report["sender"])
     print("Domain:", report["domain"])

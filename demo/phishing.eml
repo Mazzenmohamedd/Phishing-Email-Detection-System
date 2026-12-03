@@ -1,0 +1,7 @@
+From: PayPal Support <support@paypa1.com>
+To: victim@example.com
+Subject: URGENT: Verify now
+Authentication-Results: mx.example.com; spf=fail; dkim=fail; dmarc=fail
+
+Your account has been suspended. Act now and confirm your details:
+http://192.168.1.5/login
