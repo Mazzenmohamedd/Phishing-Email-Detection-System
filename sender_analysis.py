@@ -137,11 +137,11 @@ def analyze_sender(data):
     authentication = analyze_authentication(data.get("auth") or {})
     suspicious_sender = (not check_sender_format(sender) or
                         domain_result["suspicious"] )
-    auth_failures = any(
+    auth_failure = any(
         status == "FAIL" for status in authentication.values())
-    indecators={"suspicious_sender": suspicious_sender, "auth_failures": auth_failures}
-    weights={"suspicious_sender": 2, "auth_failures": 2}
-    indicator_score={name: weights[name] if detected else 0 for name, detected in indecators.items()}
+    indicators={"suspicious_sender": suspicious_sender, "auth_failure": auth_failure}
+    weights={"suspicious_sender": 2, "auth_failure": 2}
+    indicator_score={name: weights[name] if detected else 0 for name, detected in indicators.items()}
                        
     findings = []
 
@@ -199,7 +199,7 @@ def analyze_sender(data):
         "authentication": authentication,
         "findings": findings,
         "indicator_scores": indicator_score,
-        "indicators": indecators,
+        "indicators": indicators,
         "weights": weights
     }
 
@@ -210,6 +210,6 @@ def analyze_sender_indicators(data):
     found = []
     if result["indicators"]["suspicious_sender"]:
         found.append(("suspicious_sender", 2))
-    if result["indicators"]["auth_failures"]:
-        found.append(("auth_failures", 2))
+    if result["indicators"]["auth_failure"]:
+        found.append(("auth_failure", 2))
     return found
