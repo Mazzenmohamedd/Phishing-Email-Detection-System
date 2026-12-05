@@ -76,3 +76,28 @@ Developed as a collaborative cybersecurity project.
 ## ⚠️ Disclaimer
 
 This project is developed for educational purposes and cybersecurity awareness. It is not intended to replace professional email security solutions.
+
+## 🚀 How to Run
+
+1. Install Python 3.10 or newer and SWI-Prolog (SWI-Prolog is not installed by pip).
+2. Install the Python packages:
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. Start the interface:
+   ```bash
+   streamlit run gui.py
+   ```
+4. Upload an `.eml` file. Three examples are in `demo/`:
+   - `legit.eml` → LOW
+   - `suspicious.eml` → MEDIUM
+   - `phishing.eml` → HIGH
+
+The page shows `Engine: prolog` when SWI-Prolog is working. If SWI-Prolog is missing, the project falls back to a Python engine that applies the same rules.
+
+## ⚠️ Known Limitations
+
+- Urgency keywords are English only.
+- A different Reply-To domain raises the suspicious sender indicator, so some mailing-list emails get a false alarm.
+- IP addresses written in decimal or hex form are not detected.
+- The phishing demo email is a fake example made for the presentation.
